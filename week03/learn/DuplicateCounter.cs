@@ -24,7 +24,21 @@
 
     private static int CountDuplicates(int[] data)
     {
-        // Add code here.
-        return 0;
+        var results = new HashSet<int>();
+        int duplicates = 0;
+
+        foreach (var number in data)
+        {
+            if (results.Contains(number))
+            {
+                duplicates += 1;
+            }
+            else
+            {
+                results.Add(number);
+            }
+        }
+        return duplicates;
+
     }
 }
